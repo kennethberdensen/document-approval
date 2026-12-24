@@ -1,0 +1,19 @@
+# Tests use in-memory H2 unless scripts/test-mysql.sh supplies a MySQL database.
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:h2:mem:docapproval-${random.uuid};MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=20000}
+    username: ${TEST_DB_USER:sa}
+    password: ${TEST_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 16
+  sql:
+    init:
+      mode: embedded # the MySQL test database is already loaded by the script
+      schema-locations: file:db/schema.sql
+      data-locations: file:db/seed.sql
+app:
+  demo-data: false
+  demo-password: ${random.uuid}
+  qz:
+    certificate: ""
+    private-key: ""

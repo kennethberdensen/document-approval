@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:content="${_csrf.headerName}">
+  <title th:text="${title} + ' · Harbor &amp; Finch'">Harbor &amp; Finch</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:fragment="nav" class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" th:href="@{/}">Harbor &amp; Finch · Purchase requests</a>
+    <div class="d-flex align-items-center gap-3 text-light small">
+      <a class="link-light" th:if="${me != null and me.role.name() == 'ADMIN'}" th:href="@{/audit}">Audit log</a>
+      <span th:if="${me != null}" th:text="${me.fullName + ' · ' + me.role.label + ', ' + me.departmentName}"></span>
+      <form th:action="@{/logout}" method="post" class="m-0">
+        <button class="btn btn-sm btn-outline-light">Sign out</button>
+      </form>
+    </div>
+  </div>
+</nav>
+<div th:fragment="alerts">
+  <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+  <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+</div>
+<span th:fragment="badge(status)" class="badge" th:classappend="'status-' + ${status.name()}" th:text="${status}"></span>
+</body>
+</html>

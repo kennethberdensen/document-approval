@@ -1,0 +1,8 @@
+target/
+.env
+.localdb/
+.qz/
+*.pem
+*.p12
+*.log
+.DS_Store

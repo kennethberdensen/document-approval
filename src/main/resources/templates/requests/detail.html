@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${request.requestNo})}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container mb-5">
+  <div th:replace="~{layout :: alerts}"></div>
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+      <h1 class="h4 mb-1"><span th:text="${request.requestNo}"></span> · <span th:text="${request.title}"></span>
+        <span th:replace="~{layout :: badge(${request.status})}"></span></h1>
+      <div class="text-muted small" th:text="${'Requested by ' + request.requesterName + ', ' + request.departmentName + ' · ' + #temporals.format(request.createdAt, 'd MMM yyyy HH:mm')}"></div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" target="_blank" th:href="@{/requests/{id}/preview.pdf(id=${request.id})}">Preview PDF</a>
+      <a class="btn btn-outline-primary btn-sm" th:if="${canEdit}" th:href="@{/requests/{id}/edit(id=${request.id})}">Edit</a>
+      <form th:if="${canEdit}" method="post" th:action="@{/requests/{id}/submit(id=${request.id})}">
+        <input type="hidden" name="version" th:value="${request.version}">
+        <button class="btn btn-primary btn-sm">Submit for approval</button>
+      </form>
+    </div>
+  </div>
+  <p th:text="${request.justification}" style="white-space: pre-line"></p>
+
+  <table class="table table-sm">
+    <thead><tr><th>#</th><th>Description</th><th class="text-end">Qty</th><th>Unit</th><th class="text-end">Unit price</th><th class="text-end">Amount</th></tr></thead>
+    <tbody>
+    <tr th:each="item : ${items}">
+      <td th:text="${item.lineNo}"></td>
+      <td th:text="${item.description}"></td>
+      <td class="text-end" th:text="${item.quantity.stripTrailingZeros().toPlainString()}"></td>
+      <td th:text="${item.unit}"></td>
+      <td class="text-end" th:text="${#numbers.formatDecimal(item.unitPrice, 1, 'COMMA', 2, 'POINT')}"></td>
+      <td class="text-end" th:text="${#numbers.formatDecimal(item.amount, 1, 'COMMA', 2, 'POINT')}"></td>
+    </tr>
+    </tbody>
+    <tfoot><tr><th colspan="5" class="text-end">Total</th>
+      <th class="text-end" th:text="${#numbers.formatDecimal(request.totalAmount, 1, 'COMMA', 2, 'POINT')}"></th></tr></tfoot>
+  </table>
+
+  <div class="card mb-4 border-primary" th:if="${canDecide}">
+    <div class="card-body">
+      <h2 class="h5" th:text="'Your decision: ' + ${current.role.label} + ' step'"></h2>
+      <form method="post" th:action="@{/requests/{id}/approve(id=${request.id})}">
+        <input type="hidden" name="version" th:value="${request.version}">
+        <label class="form-label" for="remarks">Remarks (required to reject)</label>
+        <textarea class="form-control mb-2" id="remarks" name="remarks" maxlength="500" rows="2"></textarea>
+        <button class="btn btn-success">Approve</button>
+        <button class="btn btn-outline-danger" th:formaction="@{/requests/{id}/return(id=${request.id})}">Reject and return</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mb-4" th:if="${canPrint}" id="print-panel"
+       th:attr="data-url=@{/requests/{id}/print(id=${request.id})},data-signed=${qzSigned},data-copies=${request.printCount}">
+    <div class="card-body">
+      <h2 class="h5" th:text="${request.printCount == 0 ? 'Print the original' : 'Reprint (copy ' + (request.printCount + 1) + ', reprint #' + request.printCount + ')'}"></h2>
+      <div th:if="${request.printCount > 0}" class="mb-2">
+        <label class="form-label" for="reason">Reason for reprint</label>
+        <input class="form-control" id="reason" maxlength="300">
+      </div>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <button type="button" class="btn btn-outline-secondary" id="qz-find">Connect QZ Tray</button>
+        <select class="form-select w-auto" id="printer" disabled aria-label="Printer"><option value="">No printer selected</option></select>
+        <button type="button" class="btn btn-primary" id="qz-print" disabled>Print directly</button>
+        <button type="button" class="btn btn-outline-primary" id="pdf-download">Download PDF</button>
+      </div>
+      <div class="alert mt-3 mb-0 d-none" id="print-status" role="status"></div>
+      <p class="small text-muted mt-2 mb-0">Each direct print or download issues one numbered copy and is recorded, so preview first.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-6">
+      <h2 class="h5">Approval steps</h2>
+      <p class="text-muted" th:if="${steps.isEmpty()}">Not submitted yet.</p>
+      <table class="table table-sm" th:if="${!steps.isEmpty()}">
+        <thead><tr><th>Round</th><th>Step</th><th>Status</th><th>Decided by</th></tr></thead>
+        <tbody>
+        <tr th:each="s : ${steps}">
+          <td th:text="${s.roundNo}"></td>
+          <td th:text="${s.role.label}"></td>
+          <td th:text="${s.status}"></td>
+          <td><span th:if="${s.decidedByName}" th:text="${s.decidedByName + ', ' + #temporals.format(s.decidedAt, 'd MMM HH:mm')}"></span>
+            <div class="small text-muted" th:text="${s.remarks}"></div></td>
+        </tr>
+        </tbody>
+      </table>
+
+      <h2 class="h5 mt-4">Copies issued</h2>
+      <p class="text-muted" th:if="${jobs.isEmpty()}">None.</p>
+      <table class="table table-sm" th:if="${!jobs.isEmpty()}">
+        <thead><tr><th>Copy</th><th>By</th><th>When</th><th>How</th></tr></thead>
+        <tbody>
+        <tr th:each="j : ${jobs}">
+          <td th:text="${j.copyLabel}"></td>
+          <td th:text="${j.printedByName}"></td>
+          <td th:text="${#temporals.format(j.printedAt, 'd MMM HH:mm')}"></td>
+          <td><span th:text="${j.method.name() == 'QZ' ? 'QZ Tray · ' + j.printerName : 'PDF download'}"></span>
+            <div class="small text-muted" th:text="${j.reason}"></div></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-lg-6">
+      <h2 class="h5">Audit trail</h2>
+      <ul class="list-group">
+        <li class="list-group-item" th:each="e : ${events}">
+          <div class="d-flex justify-content-between">
+            <strong th:text="${e.action}"></strong>
+            <span class="small text-muted" th:text="${#temporals.format(e.occurredAt, 'd MMM yyyy HH:mm:ss')}"></span>
+          </div>
+          <div class="small" th:text="${e.actorName + (e.fromStatus == null ? ' → ' + e.toStatus : ' · ' + e.fromStatus + ' → ' + e.toStatus)}"></div>
+          <div class="small text-muted" th:text="${e.detail}"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</main>
+<script th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
+<script th:if="${canPrint}" th:src="@{/vendor/qz-tray.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

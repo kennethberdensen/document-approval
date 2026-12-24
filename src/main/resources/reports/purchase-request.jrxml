@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="purchase-request" pageWidth="595" pageHeight="842" columnWidth="523"
+    leftMargin="36" rightMargin="36" topMargin="36" bottomMargin="36" isSummaryWithPageHeaderAndFooter="true">
+  
+  <style name="base" isDefault="true" fontName="DejaVu Sans"/>
+  <parameter name="requestNo" class="java.lang.String"/><parameter name="title" class="java.lang.String"/><parameter name="justification" class="java.lang.String"/><parameter name="requester" class="java.lang.String"/><parameter name="department" class="java.lang.String"/><parameter name="status" class="java.lang.String"/><parameter name="created" class="java.lang.String"/><parameter name="total" class="java.math.BigDecimal"/><parameter name="approvals" class="java.lang.String"/><parameter name="copyLabel" class="java.lang.String"/><parameter name="issued" class="java.lang.String"/><parameter name="watermark" class="net.sf.jasperreports.renderers.Renderable"/>
+  <field name="lineNo" class="java.lang.Integer"/><field name="description" class="java.lang.String"/><field name="quantity" class="java.math.BigDecimal"/><field name="unit" class="java.lang.String"/><field name="unitPrice" class="java.math.BigDecimal"/><field name="amount" class="java.math.BigDecimal"/>
+  <background>
+    <band height="770">
+      <image scaleImage="FillFrame" onErrorType="Error">
+        <reportElement x="0" y="0" width="523" height="770"><printWhenExpression><![CDATA[$P{watermark} != null]]></printWhenExpression></reportElement>
+        <imageExpression><![CDATA[$P{watermark}]]></imageExpression>
+      </image>
+    </band>
+  </background>
+  <title>
+    <band height="118">
+      <textField isBlankWhenNull="true"><reportElement x="0" y="0" width="300" height="20"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="15" isBold="true"/></textElement><textFieldExpression><![CDATA["Harbor & Finch Co."]]></textFieldExpression></textField>
+      <textField isBlankWhenNull="true"><reportElement x="0" y="21" width="300" height="14" forecolor="#5A6473"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11" isBold="false"/></textElement><textFieldExpression><![CDATA["Purchase Request"]]></textFieldExpression></textField>
+      <textField isBlankWhenNull="true"><reportElement x="303" y="0" width="220" height="18"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="14" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{requestNo}]]></textFieldExpression></textField>
+      <textField isBlankWhenNull="true"><reportElement x="303" y="21" width="220" height="14" forecolor="#9B1C1C"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{copyLabel}]]></textFieldExpression></textField>
+      <line><reportElement x="0" y="40" width="523" height="1" forecolor="#8A93A0"/></line>
+      <staticText><reportElement x="0" y="48" width="70" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Title]]></text></staticText><textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement x="72" y="48" width="451" height="13"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{title}]]></textFieldExpression></textField>
+      <frame><reportElement positionType="Float" x="0" y="78" width="523" height="34"/>
+        <staticText><reportElement x="0" y="0" width="70" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Requester]]></text></staticText><textField isBlankWhenNull="true"><reportElement x="72" y="0" width="188" height="13"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$P{requester}]]></textFieldExpression></textField>
+        <staticText><reportElement x="270" y="0" width="70" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Department]]></text></staticText><textField isBlankWhenNull="true"><reportElement x="342" y="0" width="181" height="13"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$P{department}]]></textFieldExpression></textField>
+        <staticText><reportElement x="0" y="16" width="70" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Created]]></text></staticText><textField isBlankWhenNull="true"><reportElement x="72" y="16" width="188" height="13"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$P{created}]]></textFieldExpression></textField>
+        <staticText><reportElement x="270" y="16" width="70" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Status]]></text></staticText><textField isBlankWhenNull="true"><reportElement x="342" y="16" width="181" height="13"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$P{status}]]></textFieldExpression></textField>
+      </frame>
+    </band>
+  </title>
+  <pageHeader>
+    <band height="24">
+      <printWhenExpression><![CDATA[$V{PAGE_NUMBER} > 1]]></printWhenExpression>
+      <textField isBlankWhenNull="true"><reportElement x="0" y="0" width="370" height="14"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{requestNo} + " (continued) - " + $P{title}]]></textFieldExpression></textField>
+      <textField isBlankWhenNull="true"><reportElement x="373" y="0" width="150" height="14" forecolor="#9B1C1C"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="8" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{copyLabel}]]></textFieldExpression></textField>
+    </band>
+  </pageHeader>
+  <columnHeader>
+    <band height="20"><staticText><reportElement x="0" y="2" width="28" height="14"/><textElement textAlignment="Left"><font size="9" isBold="true"/></textElement><text><![CDATA[#]]></text></staticText><staticText><reportElement x="28" y="2" width="265" height="14"/><textElement textAlignment="Left"><font size="9" isBold="true"/></textElement><text><![CDATA[Description]]></text></staticText><staticText><reportElement x="293" y="2" width="50" height="14"/><textElement textAlignment="Right"><font size="9" isBold="true"/></textElement><text><![CDATA[Qty]]></text></staticText><staticText><reportElement x="349" y="2" width="44" height="14"/><textElement textAlignment="Left"><font size="9" isBold="true"/></textElement><text><![CDATA[Unit]]></text></staticText><staticText><reportElement x="393" y="2" width="60" height="14"/><textElement textAlignment="Right"><font size="9" isBold="true"/></textElement><text><![CDATA[Unit price]]></text></staticText><staticText><reportElement x="453" y="2" width="70" height="14"/><textElement textAlignment="Right"><font size="9" isBold="true"/></textElement><text><![CDATA[Amount]]></text></staticText><line><reportElement x="0" y="18" width="523" height="1" forecolor="#8A93A0"/></line></band>
+  </columnHeader>
+  <detail>
+    <band height="18" splitType="Prevent">
+      <textField isBlankWhenNull="true"><reportElement x="0" y="3" width="28" height="13"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{lineNo}]]></textFieldExpression></textField>
+      <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement x="28" y="3" width="260" height="13"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{description}]]></textFieldExpression></textField>
+      <textField pattern="#,##0.##" isBlankWhenNull="true"><reportElement x="293" y="3" width="50" height="13"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression></textField>
+      <textField isBlankWhenNull="true"><reportElement x="349" y="3" width="44" height="13"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{unit}]]></textFieldExpression></textField>
+      <textField pattern="#,##0.00" isBlankWhenNull="true"><reportElement x="393" y="3" width="60" height="13"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{unitPrice}]]></textFieldExpression></textField>
+      <textField pattern="#,##0.00" isBlankWhenNull="true"><reportElement x="453" y="3" width="70" height="13"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{amount}]]></textFieldExpression></textField>
+      <line><reportElement positionType="FixRelativeToBottom" x="0" y="17" width="523" height="1" forecolor="#D5D9DF"/></line>
+    </band>
+  </detail>
+  <pageFooter>
+    <band height="28">
+      <line><reportElement x="0" y="4" width="523" height="1" forecolor="#8A93A0"/></line>
+      <textField isBlankWhenNull="true"><reportElement x="0" y="10" width="360" height="12" forecolor="#5A6473"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="8" isBold="false"/></textElement><textFieldExpression><![CDATA[$P{copyLabel} + " | " + $P{issued}]]></textFieldExpression></textField>
+      <textField isBlankWhenNull="true"><reportElement x="363" y="10" width="100" height="12" forecolor="#5A6473"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="8" isBold="false"/></textElement><textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " of"]]></textFieldExpression></textField>
+      <textField evaluationTime="Report">
+        <reportElement x="465" y="10" width="58" height="12" forecolor="#5A6473"/>
+        <textElement><font size="8"/></textElement>
+        <textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+      </textField>
+    </band>
+  </pageFooter>
+  <summary>
+    <band height="150" splitType="Prevent">
+      <textField isBlankWhenNull="true"><reportElement x="303" y="6" width="145" height="16"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="11" isBold="true"/></textElement><textFieldExpression><![CDATA["Total"]]></textFieldExpression></textField>
+      <textField pattern="#,##0.00" isBlankWhenNull="true"><reportElement x="453" y="6" width="70" height="16"/><textElement textAlignment="Right" verticalAlignment="Top"><font size="11" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{total}]]></textFieldExpression></textField>
+      <staticText><reportElement x="0" y="28" width="200" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Justification]]></text></staticText>
+      <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement x="0" y="42" width="523" height="14"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$P{justification}]]></textFieldExpression></textField>
+      <frame><reportElement positionType="Float" x="0" y="62" width="523" height="88"/>
+        <staticText><reportElement x="0" y="4" width="200" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Approvals]]></text></staticText>
+        <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement x="0" y="18" width="523" height="14"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$P{approvals}]]></textFieldExpression></textField>
+        <frame><reportElement positionType="Float" x="0" y="42" width="523" height="44"/>
+          <line><reportElement x="0" y="28" width="200" height="1" forecolor="#8A93A0"/></line>
+          <staticText><reportElement x="0" y="30" width="200" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Received by (signature over printed name)]]></text></staticText>
+          <line><reportElement x="363" y="28" width="160" height="1" forecolor="#8A93A0"/></line>
+          <staticText><reportElement x="363" y="30" width="160" height="13" forecolor="#5A6473"/><textElement><font size="9"/></textElement><text><![CDATA[Date]]></text></staticText>
+        </frame>
+      </frame>
+    </band>
+  </summary>
+</jasperReport>

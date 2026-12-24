@@ -1,0 +1,29 @@
+server:
+  address: 127.0.0.1
+  port: ${APP_PORT:8094}
+  servlet:
+    session:
+      cookie:
+        name: DOCAPPROVAL_SESSION
+        same-site: lax
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3314/docapproval}
+    username: ${DB_USER:docapproval}
+    password: ${DB_PASSWORD:}
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    arg-name-based-constructor-auto-mapping: true
+
+app:
+  # Password given to the made-up demo users on first start. scripts/setup.sh generates it.
+  demo-password: ${DEMO_PASSWORD:}
+  # Create sample requests on first start when the database has none.
+  demo-data: ${DEMO_DATA:true}
+  qz:
+    # Optional. When both are set, print requests to QZ Tray are signed.
+    certificate: ${QZ_CERTIFICATE:}
+    private-key: ${QZ_PRIVATE_KEY:}

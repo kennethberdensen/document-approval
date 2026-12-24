@@ -1,0 +1,6 @@
+.status-DRAFT { background: #6c757d; }
+.status-SUBMITTED { background: #0d6efd; }
+.status-RETURNED { background: #b02a37; }
+.status-APPROVED { background: #146c43; }
+.status-PRINTED { background: #59359a; }
+.amount, #total { font-variant-numeric: tabular-nums; }

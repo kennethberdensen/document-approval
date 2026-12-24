@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Sign in')}"></head>
+<body class="bg-light">
+<main class="container" style="max-width: 22rem; margin-top: 6rem">
+  <h1 class="h4 mb-3">Purchase requests</h1>
+  <div class="alert alert-danger" th:if="${param.error}">Wrong user name or password.</div>
+  <div class="alert alert-info" th:if="${param.logout}">You have signed out.</div>
+  <form th:action="@{/login}" method="post" class="card card-body">
+    <label class="form-label" for="username">User name</label>
+    <input class="form-control mb-3" id="username" name="username" required autofocus autocomplete="username">
+    <label class="form-label" for="password">Password</label>
+    <input class="form-control mb-3" id="password" name="password" type="password" required autocomplete="current-password">
+    <button class="btn btn-primary">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

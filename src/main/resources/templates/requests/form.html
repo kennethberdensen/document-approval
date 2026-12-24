@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${request == null ? 'New request' : request.requestNo})}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container">
+  <div th:replace="~{layout :: alerts}"></div>
+  <h1 class="h4" th:text="${request == null ? 'New purchase request' : 'Edit ' + request.requestNo}"></h1>
+  <form method="post" th:action="${request == null} ? @{/requests} : @{/requests/{id}(id=${request.id})}">
+    <input type="hidden" name="version" th:value="${form.version}">
+    <label class="form-label" for="title">Title</label>
+    <input class="form-control mb-3" id="title" name="title" maxlength="150" required th:value="${form.title}">
+    <label class="form-label" for="justification">Justification</label>
+    <textarea class="form-control mb-3" id="justification" name="justification" maxlength="2000" rows="3" required
+              th:text="${form.justification}"></textarea>
+
+    <table class="table align-middle" id="lines">
+      <thead><tr><th>Description</th><th style="width:8rem">Quantity</th><th style="width:7rem">Unit</th>
+        <th style="width:10rem">Unit price</th><th class="text-end" style="width:8rem">Amount</th><th></th></tr></thead>
+      <tbody>
+      <tr th:each="line, i : ${form.items}">
+        <td><input class="form-control" data-field="description" maxlength="500" aria-label="Description"
+                   th:name="|items[${i.index}].description|" th:value="${line?.description}"></td>
+        <td><input class="form-control" data-field="quantity" type="number" min="0.01" step="0.01" aria-label="Quantity"
+                   th:name="|items[${i.index}].quantity|" th:value="${line?.quantity}"></td>
+        <td><input class="form-control" data-field="unit" maxlength="20" aria-label="Unit"
+                   th:name="|items[${i.index}].unit|" th:value="${line?.unit}"></td>
+        <td><input class="form-control" data-field="unitPrice" type="number" min="0" step="0.01" aria-label="Unit price"
+                   th:name="|items[${i.index}].unitPrice|" th:value="${line?.unitPrice}"></td>
+        <td class="text-end amount">0.00</td>
+        <td><button type="button" class="btn btn-sm btn-outline-danger remove-line" aria-label="Remove line">×</button></td>
+      </tr>
+      </tbody>
+      <tfoot><tr>
+        <td colspan="4"><button type="button" class="btn btn-sm btn-outline-secondary" id="add-line">Add line</button></td>
+        <th class="text-end" id="total">0.00</th><td></td>
+      </tr></tfoot>
+    </table>
+    <button class="btn btn-primary">Save draft</button>
+    <a class="btn btn-link" th:href="${request == null} ? @{/} : @{/requests/{id}(id=${request.id})}">Cancel</a>
+  </form>
+</main>
+<script th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Audit log')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container">
+  <h1 class="h4">Audit log <span class="text-muted small">latest 500 events</span></h1>
+  <table class="table table-sm">
+    <thead><tr><th>When</th><th>Request</th><th>Who</th><th>Action</th><th>Change</th><th>Detail</th></tr></thead>
+    <tbody>
+    <tr th:each="e : ${events}">
+      <td class="text-nowrap" th:text="${#temporals.format(e.occurredAt, 'd MMM yyyy HH:mm:ss')}"></td>
+      <td><a th:href="@{/requests/{id}(id=${e.requestId})}" th:text="${e.requestNo}"></a></td>
+      <td th:text="${e.actorName}"></td>
+      <td th:text="${e.action}"></td>
+      <td class="small" th:text="${e.fromStatus == null ? e.toStatus : e.fromStatus + ' → ' + e.toStatus}"></td>
+      <td class="small" th:text="${e.detail}"></td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
